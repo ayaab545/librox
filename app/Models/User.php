@@ -7,6 +7,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Notifications\Notifiable;
+use App\Models\Transaction;
 
 class User extends Authenticatable
 {
@@ -17,6 +18,9 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'balance',
+        'mobil_number',
+        'identity_image',
     ];
 
     protected $hidden = [
@@ -28,15 +32,15 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'password'=>'hashed',
+            'balance'=>'decimal:2',
         ];
     }
+   public function transactions(){
+            return $this->hasMany(Transaction::class);
+        }
+    
 
-   protected static function booted()
-{
-    static::creating(function ($user) {
-        $user->password = \Illuminate\Support\Facades\Hash::make($user->password);
-    });
-}
     
 
     public function isAdmin()
@@ -44,3 +48,6 @@ class User extends Authenticatable
         return $this->role === 'admin';
     }
 }
+
+
+     
